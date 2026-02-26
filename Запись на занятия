@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TT PRO — Тренировки по настольному теннису</title>
+  <meta name="description" content="Запишитесь на групповые и индивидуальные тренировки по настольному теннису. Профессиональные тренеры, современный зал, все уровни подготовки."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e63946;
+      --primary-dark: #b32d38;
+      --dark: #0d1117;
+      --gray: #30363d;
+      --light: #f0f4f8;
+      --accent: #f4a261;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--dark);
+      color: #e6edf3;
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: #ff6b6b; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #30363d;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(to bottom right, #1a1f2e, #0d1117);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(230,57,70,0.12), transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.38rem;
+      opacity: 0.92;
+      max-width: 560px;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(230,57,70,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: var(--primary-dark);
+      box-shadow: 0 16px 40px rgba(230,57,70,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      margin-left: 20px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    section {
+      padding: 120px 0;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(90deg, #e63946, #f4a261);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    #gallery .grid-3 img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    #gallery .grid-3 img:hover {
+      transform: scale(1.06);
+    }
+
+    form {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      background: #0d1117;
+      color: white;
+      font-size: 1.05rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(230,57,70,0.2);
+    }
+
+    footer {
+      background: #0a0e14;
+      padding: 60px 0 30px;
+      text-align: center;
+      border-top: 1px solid #30363d;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 3.8rem; }
+      section { padding: 80px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">TT PRO</div>
+      <div class="nav-links">
+        <a href="#advantages">Преимущества</a>
+        <a href="#gallery">Фото</a>
+        <a href="#signup">Записаться</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Настольный теннис — <span>твой уровень</span> растёт с каждым ударом</h1>
+      <p>Групповые и персональные тренировки в современном зале. От новичков до продвинутых игроков. Профессиональные тренеры с опытом сборных и чемпионатов.</p>
+      <div>
+        <a href="#signup" class="btn">Записаться на пробное занятие</a>
+        <a href="#advantages" class="btn btn-outline">Узнать подробнее</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="advantages">
+  <div class="container">
+    <h2>Почему выбирают нас</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Профессиональные тренеры</h3>
+        <p>Действующие спортсмены и тренеры с опытом работы в ДЮСШ, сборных и международных турнирах.</p>
+      </div>
+      <div class="card">
+        <h3>Гибкое расписание</h3>
+        <p>Утренние, дневные и вечерние группы. Индивидуальные занятия в удобное для вас время.</p>
+      </div>
+      <div class="card">
+        <h3>Современный зал</h3>
+        <p>Профессиональные столы Butterfly, качественное покрытие, хорошее освещение, раздевалки и душ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <h2>Как проходят тренировки</h2>
+    <div class="grid-3">
+      <img src="https://thumbs.dreamstime.com/b/table-tennis-action-14261469.jpg" alt="Игрок в действии">
+      <img src="https://thumbs.dreamstime.com/b/two-caucasian-young-adult-women-playing-table-tennis-indoors-both-holding-paddles-focusing-game-action-captured-behind-411907509.jpg" alt="Женщины играют в настольный теннис">
+      <img src="https://thumbs.dreamstime.com/b/focused-table-tennis-player-preparing-serve-ball-midair-indoors-young-man-readies-table-tennis-serve-ball-floating-403693349.jpg" alt="Подача мяча">
+      <img src="https://thumbs.dreamstime.com/b/focused-view-table-tennis-ball-paddle-court-daytime-close-up-placed-next-to-blue-floor-sunlight-streams-346149116.jpg" alt="Ракетка и мяч крупно">
+      <img src="https://res.cloudinary.com/pingpod/images/f_auto,q_auto/v1698777762/WordPress%20Images/Kids%20Pages/kids-camps-main/kids-camps-main.png?_i=AA" alt="Группа детей">
+    </div>
+  </div>
+</section>
+
+<section id="signup" style="background:#161b22;">
+  <div class="container">
+    <h2>Запишитесь на тренировку</h2>
+    <form id="signup-form" onsubmit="alert('Спасибо! Мы свяжемся с вами в ближайшее время.'); return false;">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон" required>
+      <input type="email" placeholder="Email (не обязательно)">
+      <select required>
+        <option value="" disabled selected>Уровень подготовки</option>
+        <option>Начинающий (ник
